@@ -1,8 +1,8 @@
 [Activity]
 name = Log
-activity_version = 42
+activity_version = 43
 bundle_id = org.laptop.Log
-exec = sugar-activity3 logviewer.LogActivity -s
+exec = sugar-activity4 logviewer.LogActivity -s
 icon = activity-log
 license = MIT;GPLv2+
 summary = This is an activity designed for anyone who wants to troubleshoot a complicated program on the computer.

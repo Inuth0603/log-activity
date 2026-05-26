@@ -45,6 +45,7 @@ import zipfile
 import glob
 import sys
 import time
+import subprocess
 
 # The next couple are used by LogSend
 import http.client
@@ -219,15 +220,11 @@ class MachineProperties:
         return os.statvfs(path).f_bsize * os.statvfs(path).f_bavail
 
     def _read_popen(self, cmd):
-        p = os.popen(cmd)
-        s = ''
         try:
-            for line in p:
-                s += line
-        finally:
-            p.close()
-
-        return s
+         result = subprocess.run(cmd.split(), capture_output=True, text=True)
+         return result.stdout
+        except Exception:
+         return ''
 
     def ifconfig(self):
         return self._read_popen('/sbin/ifconfig')
@@ -408,7 +405,7 @@ class LogCollect:
         try:
             # Do not include UUID!
             s += 'laptop-info-version: 1.0\n'
-            s += 'clock: %f\n' % time.clock()
+            s += 'clock: %f\n' % time.perf_counter()
             s += 'date: %s\n' % time.strftime("%a, %d %b %Y %H:%M:%S +0000",
                                               time.gmtime())
             s += 'memfree: %s\n' % self._mp.memfree()
@@ -459,15 +456,15 @@ class LogSend:
         response page.
         """
         content_type, body = self.encode_multipart_formdata(fields, files)
-        h = http.client.HTTP(host)
-        h.putrequest('POST', selector)
-        h.putheader('content-type', content_type)
-        h.putheader('content-length', str(len(body)))
-        h.putheader('Host', host)
-        h.endheaders()
-        h.send(body)
-        errcode, errmsg, headers = h.getreply()
-        return h.file.read()
+        body_bytes = body.encode('utf-8') if isinstance(body, str) else body
+        h = http.client.HTTPConnection(host)
+        headers = {
+            'Content-Type': content_type,
+            'Content-Length': str(len(body_bytes)),
+        }
+        h.request('POST', selector, body=body_bytes, headers=headers)
+        response = h.getresponse()
+        return response.read().decode('utf-8')
 
     def encode_multipart_formdata(self, fields, files):
         """

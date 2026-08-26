@@ -36,8 +36,8 @@ dnf install sugar-log
 ```
 
 Log depends on Python, [Sugar
-Toolkit](https://github.com/sugarlabs/sugar-toolkit-gtk3), D-Bus,
-GTK+ 3, Pango, Python urllib.  Log also runs several Linux utilities; ifconfig, route, df, ps, free, and top.
+Toolkit](https://github.com/sugarlabs/sugar-toolkit-gtk4), D-Bus,
+GTK 4, Pango, Python urllib.  Log also runs several Linux utilities; ifconfig, route, df, ps, free, and top.
 
 Log is started by [Sugar](https://github.com/sugarlabs/sugar).
 
@@ -52,7 +52,7 @@ How to develop?
 * setup a development environment for Sugar desktop,
 * clone this repository,
 * edit source files,
-* test in Terminal by typing `sugar-activity3`
+* test in Terminal by typing `sugar-activity4`
 
 APIs
 ====
@@ -60,7 +60,7 @@ APIs
 Code inside Log depends on several APIs, including;
 
 * [PyGObject](https://lazka.github.io/pgi-docs/), and;
-* [Sugar Toolkit](https://developer.sugarlabs.org/sugar3).
+* [Sugar Toolkit](https://developer.sugarlabs.org/sugar4).
 
 Branch master
 =============

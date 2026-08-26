@@ -469,7 +469,7 @@ class LogActivity(activity.Activity):
         activity_toolbar = activity_button.page
         activity_toolbar.add_css_class('toolbar')
 
-        self._toolbar = toolbar_box.toolbar
+        self._toolbar = toolbar_box.get_toolbar()
         self._toolbar.add_css_class('toolbar')
         self._toolbar.append(activity_button)
 
